@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+
+            height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            background:
+            linear-gradient(
+            rgba(15,23,42,0.8),
+            rgba(37,99,235,0.7)
+            ),
+
+            url('/static/college.jpg');
+
+            background-size:cover;
+            background-position:center;
+        }
+
+        .login-box{
+
+            width:400px;
+
+            background:white;
+
+            padding:40px;
+
+            border-radius:20px;
+
+            box-shadow:0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        h1{
+
+            text-align:center;
+            margin-bottom:30px;
+
+            color:#1e3a8a;
+        }
+
+        input{
+
+            width:100%;
+
+            padding:15px;
+
+            margin-bottom:20px;
+
+            border-radius:10px;
+
+            border:1px solid #cbd5e1;
+
+            outline:none;
+        }
+
+        button{
+
+            width:100%;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:#2563eb;
+
+            color:white;
+
+            font-size:16px;
+            font-weight:bold;
+
+            cursor:pointer;
+        }
+
+        button:hover{
+
+            background:#1d4ed8;
+        }
+
+        .error{
+
+            color:red;
+            text-align:center;
+            margin-bottom:15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <h1>Admin Login</h1>
+
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST">
+
+            <input type="text"
+            name="username"
+            placeholder="Enter Username"
+            required>
+
+            <input type="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

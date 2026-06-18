@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GMIT Faculty Evaluation System</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        html{
+            scroll-behavior:smooth;
+        }
+
+        body{
+            background:#eef2ff;
+            color:#0f172a;
+        }
+
+        /* NAVBAR */
+
+        nav{
+
+            position:sticky;
+            top:0;
+            z-index:1000;
+
+            background:#0f172a;
+
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+
+            padding:20px 70px;
+
+            box-shadow:0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo{
+
+            font-size:28px;
+            font-weight:bold;
+            color:#38bdf8;
+        }
+
+        .nav-links{
+
+            display:flex;
+            list-style:none;
+            gap:35px;
+        }
+
+        .nav-links a{
+
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+            font-size:16px;
+        }
+
+        .nav-links a:hover{
+
+            color:#38bdf8;
+        }
+
+        /* HERO SECTION */
+
+        .hero{
+
+            min-height:100vh;
+
+            background:
+            linear-gradient(
+            rgba(15,23,42,0.8),
+            rgba(37,99,235,0.7)
+            ),
+
+            url('/static/college.jpg');
+
+            background-size:cover;
+            background-position:center;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            text-align:center;
+
+            padding:40px;
+
+            color:white;
+        }
+
+        .hero-content{
+
+            max-width:850px;
+            animation:fadeIn 1.5s ease;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .hero h1{
+
+            font-size:68px;
+            margin-bottom:25px;
+            line-height:1.2;
+        }
+
+        .hero p{
+
+            font-size:22px;
+            line-height:1.8;
+            margin-bottom:35px;
+
+            color:#dbeafe;
+        }
+
+        .hero button{
+
+            padding:16px 38px;
+
+            border:none;
+            border-radius:12px;
+
+            background:#38bdf8;
+
+            color:white;
+
+            font-size:18px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .hero button:hover{
+
+            background:#0ea5e9;
+
+            transform:translateY(-4px);
+        }
+
+        /* FORM SECTION */
+
+        .form-section{
+
+            padding:90px 20px;
+        }
+
+        .form-container{
+
+            width:92%;
+            max-width:950px;
+
+            margin:auto;
+
+            background:white;
+
+            padding:50px;
+
+            border-radius:25px;
+
+            box-shadow:0 10px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-container h2{
+
+            text-align:center;
+            font-size:42px;
+            margin-bottom:12px;
+
+            color:#1e3a8a;
+        }
+
+        .subtitle{
+
+            text-align:center;
+            color:#64748b;
+            margin-bottom:40px;
+        }
+
+        .form-grid{
+
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:28px;
+        }
+
+        .input-box{
+
+            display:flex;
+            flex-direction:column;
+        }
+
+        .full-width{
+
+            grid-column:1/3;
+        }
+
+        label{
+
+            margin-bottom:10px;
+            font-weight:600;
+        }
+
+        input,
+        select,
+        textarea{
+
+            padding:15px;
+
+            border-radius:12px;
+
+            border:1px solid #cbd5e1;
+
+            outline:none;
+
+            background:#f8fafc;
+
+            font-size:15px;
+        }
+
+        textarea{
+
+            resize:none;
+            height:130px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus{
+
+            border-color:#2563eb;
+        }
+
+        small{
+
+            color:#64748b;
+            margin-top:8px;
+            font-size:13px;
+            line-height:1.5;
+        }
+
+        /* RATING */
+
+        .rating-container{
+
+            display:flex;
+            gap:12px;
+            flex-wrap:wrap;
+            margin-top:10px;
+        }
+
+        .rating-box{
+
+            padding:14px 18px;
+
+            background:#eff6ff;
+
+            border-radius:10px;
+
+            border:1px solid #bfdbfe;
+
+            cursor:pointer;
+
+            transition:0.3s;
+
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+
+        .rating-box:hover{
+
+            background:#2563eb;
+            color:white;
+
+            transform:translateY(-3px);
+        }
+
+        /* SUBMIT BUTTON */
+
+        .submit-btn{
+
+            width:100%;
+
+            margin-top:35px;
+
+            padding:16px;
+
+            border:none;
+
+            border-radius:14px;
+
+            background:#2563eb;
+
+            color:white;
+
+            font-size:17px;
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        .submit-btn:hover{
+
+            background:#1d4ed8;
+
+            transform:translateY(-3px);
+        }
+
+        /* FEATURES */
+
+        .features{
+
+            padding:80px 20px;
+        }
+
+        .features h2{
+
+            text-align:center;
+            font-size:42px;
+            margin-bottom:50px;
+        }
+
+        .feature-grid{
+
+            display:grid;
+
+            grid-template-columns:
+            repeat(auto-fit,minmax(260px,1fr));
+
+            gap:28px;
+
+            width:92%;
+            max-width:1200px;
+
+            margin:auto;
+        }
+
+        .feature-card{
+
+            background:white;
+
+            padding:35px;
+
+            border-radius:20px;
+
+            box-shadow:0 6px 20px rgba(0,0,0,0.08);
+
+            transition:0.3s;
+        }
+
+        .feature-card:hover{
+
+            transform:translateY(-8px);
+        }
+
+        .feature-card h3{
+
+            margin-bottom:18px;
+            color:#2563eb;
+        }
+
+        .feature-card p{
+
+            line-height:1.8;
+            color:#475569;
+        }
+
+        /* FOOTER */
+
+        footer{
+
+            background:#0f172a;
+
+            color:white;
+
+            text-align:center;
+
+            padding:35px;
+
+            margin-top:40px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:900px){
+
+            nav{
+
+                flex-direction:column;
+                gap:18px;
+                padding:20px;
+            }
+
+            .hero h1{
+
+                font-size:42px;
+            }
+
+            .hero p{
+
+                font-size:18px;
+            }
+
+            .form-grid{
+
+                grid-template-columns:1fr;
+            }
+
+            .full-width{
+
+                grid-column:1/2;
+            }
+
+            .form-container{
+
+                padding:35px 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            GMIT Feedback
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#evaluation">Faculty Evaluation</a>
+            </li>
+
+            <li>
+                <a href="#departments">Departments</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Online Faculty Evaluation System
+            </h1>
+
+            <p>
+
+                Welcome to the official feedback portal
+                for GM Institute of Technology &
+                GM University, Davangere.
+
+            </p>
+
+            <a href="#evaluation">
+
+                <button>
+                    Start Evaluation
+                </button>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- FORM -->
+
+    <section class="form-section" id="evaluation">
+
+        <div class="form-container">
+
+            <h2>
+                Faculty Evaluation Form
+            </h2>
+
+            <p class="subtitle">
+                GMIT & GM University Student Feedback Portal
+            </p>
+
+            <form action="/submit" method="POST">
+
+                <div class="form-grid">
+
+                    <!-- NAME -->
+
+                    <div class="input-box">
+
+                        <label>Student Name</label>
+
+                        <input type="text"
+                        name="name"
+                        placeholder="Enter your full name"
+                        required>
+
+                    </div>
+
+                    <!-- USN -->
+
+                    <div class="input-box">
+
+                        <label>USN</label>
+
+                        <input type="text"
+                        name="usn"
+                        placeholder="Example: 4GM23AI002"
+                        pattern="4GM[0-9]{2}[A-Z]{2}[0-9]{3}"
+                        title="USN must be in format like 4GM23AI002"
+                        required>
+
+                        <small>
+
+                        Format:
+                        4GM = College Code |
+                        23 = Joining Year |
+                        AI / CS / BT = Department Code |
+                        002 = Student Number
+
+                        </small>
+
+                    </div>
+
+                    <!-- YEAR -->
+
+                    <div class="input-box">
+
+                        <label>Current Studying Year</label>
+
+                        <select name="year" required>
+
+                            <option value="">Select Year</option>
+
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- COLLEGE -->
+
+                    <div class="input-box">
+
+                        <label>Select Institution</label>
+
+                        <select name="college" required>
+
+                            <option value="">Select Institution</option>
+
+                            <option>GMIT</option>
+                            <option>GM University</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- DEPARTMENT -->
+
+                    <div class="input-box">
+
+                        <label>Department</label>
+
+                        <select name="department" required>
+
+                            <option value="">Select Department</option>
+
+                            <option>Artificial Intelligence and Machine Learning</option>
+
+                            <option>Computer Science and Engineering</option>
+
+                            <option>Information Science and Engineering</option>
+
+                            <option>Electronics and Communication Engineering</option>
+
+                            <option>Electrical and Electronics Engineering</option>
+
+                            <option>Mechanical Engineering</option>
+
+                            <option>Civil Engineering</option>
+
+                            <option>Biotechnology Engineering</option>
+
+                        </select>
+
+                    </div>
+
+                    <!-- FACULTY -->
+
+                    <div class="input-box">
+
+                        <label>Faculty Name</label>
+
+                        <input type="text"
+                        name="faculty"
+                        placeholder="Enter Faculty Name"
+                        required>
+
+                    </div>
+
+                    <!-- SUBJECT -->
+
+                    <div class="input-box">
+
+                        <label>Subject</label>
+
+                        <input type="text"
+                        name="subject"
+                        placeholder="Enter Subject Name"
+                        required>
+
+                    </div>
+
+                    <!-- RATING -->
+
+                    <div class="input-box full-width">
+
+                        <label>Rate Faculty Performance</label>
+
+                        <div class="rating-container">
+
+                            <label class="rating-box">
+                                <input type="radio"
+                                name="rating"
+                                value="1"
+                                required>
+                                ⭐ 1
+                            </label>
+
+                            <label class="rating-box">
+                                <input type="radio"
+                                name="rating"
+                                value="2">
+                                ⭐ 2
+                            </label>
+
+                            <label class="rating-box">
+                                <input type="radio"
+                                name="rating"
+                                value="3">
+                                ⭐ 3
+                            </label>
+
+                            <label class="rating-box">
+                                <input type="radio"
+                                name="rating"
+                                value="4">
+                                ⭐ 4
+                            </label>
+
+                            <label class="rating-box">
+                                <input type="radio"
+                                name="rating"
+                                value="5">
+                                ⭐ 5
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- FEEDBACK -->
+
+                    <div class="input-box full-width">
+
+                        <label>Feedback Comments</label>
+
+                        <textarea
+                        name="feedback"
+                        placeholder="Write your valuable feedback here..."
+                        required></textarea>
+
+                    </div>
+
+                </div>
+
+                <button class="submit-btn">
+
+                    Submit Evaluation
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+
+    <section class="features" id="departments">
+
+        <h2>
+            Why Use This System?
+        </h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-card">
+
+                <h3>Easy To Use</h3>
+
+                <p>
+                    Simple and student-friendly interface
+                    for quick faculty feedback submission.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Secure Feedback</h3>
+
+                <p>
+                    Organized and secure evaluation
+                    management system.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Responsive Design</h3>
+
+                <p>
+                    Works smoothly on mobile,
+                    tablets and laptops.
+                </p>
+
+            </div>
+
+            <div class="feature-card">
+
+                <h3>Faculty Analysis</h3>
+
+                <p>
+                    Helps improve teaching quality
+                    and student experience.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer id="contact">
+
+        © 2026 GMIT & GM University, Davangere
+        | Faculty Evaluation System
+
+    </footer>
+
+</body>
+
+</html>

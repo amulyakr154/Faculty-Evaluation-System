@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI',sans-serif;
+        }
+
+        body{
+            background:#eef2ff;
+            padding:40px;
+        }
+
+        h1{
+
+            text-align:center;
+            margin-bottom:40px;
+
+            color:#1e3a8a;
+        }
+
+        .table-container{
+
+            overflow-x:auto;
+
+            background:white;
+
+            padding:25px;
+
+            border-radius:20px;
+
+            box-shadow:0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        table{
+
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+
+            background:#2563eb;
+            color:white;
+
+            padding:15px;
+            text-align:left;
+        }
+
+        td{
+
+            padding:15px;
+            border-bottom:1px solid #ddd;
+        }
+
+        tr:hover{
+
+            background:#f8fafc;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>
+        Admin Dashboard
+    </h1>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+
+                <th>Student Name</th>
+                <th>USN</th>
+                <th>Year</th>
+                <th>College</th>
+                <th>Department</th>
+                <th>Faculty</th>
+                <th>Subject</th>
+                <th>Rating</th>
+                <th>Feedback</th>
+
+            </tr>
+
+            {% for feedback in feedbacks %}
+
+            <tr>
+
+                <td>{{ feedback.name }}</td>
+                <td>{{ feedback.usn }}</td>
+                <td>{{ feedback.year }}</td>
+                <td>{{ feedback.college }}</td>
+                <td>{{ feedback.department }}</td>
+                <td>{{ feedback.faculty }}</td>
+                <td>{{ feedback.subject }}</td>
+                <td>⭐ {{ feedback.rating }}</td>
+                <td>{{ feedback.feedback }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</body>
+
+</html>
