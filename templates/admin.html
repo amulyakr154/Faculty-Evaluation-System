@@ -81,6 +81,12 @@
     </h1>
 
     <div class="table-container">
+        <input
+type="text"
+id="search"
+placeholder="Search Student Name or USN..."
+onkeyup="searchTable()"
+style="width:100%;padding:12px;margin-bottom:20px;border-radius:10px;border:1px solid #ccc;">
 
         <table>
 
@@ -93,6 +99,7 @@
                 <th>Department</th>
                 <th>Faculty</th>
                 <th>Subject</th>
+                <th>Subject Code</th>
                 <th>Rating</th>
                 <th>Feedback</th>
 
@@ -109,6 +116,7 @@
                 <td>{{ feedback.department }}</td>
                 <td>{{ feedback.faculty }}</td>
                 <td>{{ feedback.subject }}</td>
+                <td>{{ feedback.subject_code }}</td>
                 <td>⭐ {{ feedback.rating }}</td>
                 <td>{{ feedback.feedback }}</td>
 
@@ -119,6 +127,38 @@
         </table>
 
     </div>
+    <script>
+function searchTable() {
+
+    let input = document.getElementById("search").value.toUpperCase();
+    let table = document.querySelector("table");
+    let tr = table.getElementsByTagName("tr");
+
+    for (let i = 1; i < tr.length; i++) {
+
+        let name = tr[i].getElementsByTagName("td")[0];
+        let usn = tr[i].getElementsByTagName("td")[1];
+
+        if (name || usn) {
+
+            let txt1 = name.textContent || name.innerText;
+            let txt2 = usn.textContent || usn.innerText;
+
+            if (
+                txt1.toUpperCase().indexOf(input) > -1 ||
+                txt2.toUpperCase().indexOf(input) > -1
+            ) {
+                tr[i].style.display = "";
+            } else {
+                tr[i].style.display = "none";
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>
 
 </body>
 

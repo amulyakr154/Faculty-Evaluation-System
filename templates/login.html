@@ -31,7 +31,6 @@
             rgba(15,23,42,0.8),
             rgba(37,99,235,0.7)
             ),
-
             url('/static/college.jpg');
 
             background-size:cover;
@@ -72,6 +71,29 @@
             border:1px solid #cbd5e1;
 
             outline:none;
+            font-size:15px;
+        }
+
+        .password-box{
+
+            position:relative;
+        }
+
+        .password-box input{
+
+            margin-bottom:20px;
+        }
+
+        .toggle{
+
+            position:absolute;
+            right:15px;
+            top:16px;
+
+            cursor:pointer;
+            color:#2563eb;
+            font-size:14px;
+            font-weight:bold;
         }
 
         button{
@@ -92,6 +114,7 @@
             font-weight:bold;
 
             cursor:pointer;
+            transition:0.3s;
         }
 
         button:hover{
@@ -121,26 +144,67 @@
             {{ error }}
         </div>
         {% endif %}
-
         <form method="POST">
 
-            <input type="text"
-            name="username"
-            placeholder="Enter Username"
-            required>
+    <input
+    type="text"
+    name="username"
+    placeholder="Enter Username"
+    required>
 
-            <input type="password"
-            name="password"
-            placeholder="Enter Password"
-            required>
+        
 
-            <button type="submit">
-                Login
-            </button>
+            <div class="password-box">
 
+                <div style="position:relative;">
+
+    <input
+    type="password"
+    id="password"
+    name="password"
+    placeholder="Enter Password"
+    required>
+
+    <span
+    onclick="togglePassword()"
+    style="position:absolute;right:15px;top:15px;cursor:pointer;">
+        👁
+    </span>
+
+</div>
+
+<input
+type="text"
+name="subject_code"
+placeholder="Enter Subject Code"
+required>
+
+<button type="submit">
+    Login
+</button>
         </form>
 
     </div>
+
+<script>
+
+function togglePassword(){
+
+    var x=document.getElementById("password");
+
+    if(x.type==="password"){
+
+        x.type="text";
+
+    }else{
+
+        x.type="password";
+
+    }
+
+}
+
+</script>
 
 </body>
 
